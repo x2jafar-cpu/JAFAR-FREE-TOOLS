@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jafar Free Tools - Free Online Tools</title>
+<meta name="description" content="Use free online word counter, age calculator, percentage calculator, SEO meta generator, text converter and image compressor.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#153b70;color:white;text-align:center;padding:30px 15px}
+header h1{margin:0 0 10px}
+nav{background:#fff;text-align:center;padding:14px}
+nav a{color:#174c91;margin:0 10px;text-decoration:none}
+main{max-width:1050px;margin:25px auto;padding:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #00000010}
+h2{font-size:19px;color:#174c91}
+textarea,input{width:100%;padding:11px;margin:8px 0;border:1px solid #ccd3df;border-radius:7px}
+button{background:#1765bd;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
+button:hover{background:#104987}
+.result{font-weight:bold;color:#087b45;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>Jafar Free Tools</h1>
+<p>Free Online Tools for Everyone</p>
+</header>
+<nav>
+<a href="#tools">All Tools</a>
+<a href="#about">About</a>
+</nav>
+<main>
+<h2 id="tools">Explore Free Online Tools</h2>
+<div class="tools">
+
+<section class="card">
+<h2>1. Word Counter</h2>
+<textarea id="words" rows="4" placeholder="Type or paste your text"></textarea>
+<p class="result" id="wordResult">Words: 0 | Characters: 0</p>
+<button onclick="countWords()">Count Words</button>
+</section>
+
+<section class="card">
+<h2>2. Percentage Calculator</h2>
+<input type="number" id="percent" placeholder="Percentage (%)">
+<input type="number" id="number" placeholder="Enter number">
+<button onclick="percentage()">Calculate</button>
+<p class="result" id="percentResult"></p>
+</section>
+
+<section class="card">
+<h2>3. Age Calculator</h2>
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<button onclick="ageCalc()">Calculate Age</button>
+<p class="result" id="ageResult"></p>
+</section>
+
+<section class="card">
+<h2>4. SEO Meta Tag Generator</h2>
+<input id="seoTitle" maxlength="60" placeholder="Website title">
+<textarea id="seoDesc" maxlength="160" placeholder="Website description"></textarea>
+<input id="seoUrl" type="url" placeholder="Website URL (https://...)">
+<button onclick="seoGenerate()">Generate Meta Tags</button>
+<textarea id="seoOutput" rows="5" readonly placeholder="Your meta tags will appear here"></textarea>
+</section>
+
+<section class="card">
+<h2>5. Text Case Converter</h2>
+<textarea id="caseText" rows="3" placeholder="Enter text"></textarea>
+<button onclick="convertCase('upper')">UPPERCASE</button>
+<button onclick="convertCase('lower')">lowercase</button>
+<button onclick="convertCase('title')">Title Case</button>
+<p class="result" id="caseResult"></p>
+</section>
+
+<section class="card">
+<h2>6. Image Compressor</h2>
+<input type="file" id="imageFile" accept="image/*">
+<label>Image quality: <span id="qualityValue">70</span>%</label>
+<input type="range" id="quality" min="10" max="100" value="70">
+<button onclick="compressImage()">Compress Image</button>
+<p class="result" id="imageResult"></p>
+<a id="downloadImage" style="display:none">Download Compressed Image</a>
+</section>
+
+</div>
+
+<section class="card" id="about" style="margin-top:25px">
+<h2>About Jafar Free Tools</h2>
+<p>Jafar Free Tools provides simple and useful free online calculators and text tools. All tools are easy to use and mobile friendly.</p>
+</section>
+</main>
+<footer>© 2026 Jafar Free Tools | All Rights Reserved</footer>
+
+<script>
+function countWords(){
+let t=document.getElementById('words').value.trim();
+let w=t?t.split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+w+' | Characters: '+document.getElementById('words').value.length;
+}
+function percentage(){
+let p=Number(document.getElementById('percent').value);
+let n=Number(document.getElementById('number').value);
+document.getElementById('percentResult').textContent=
+(p/100*n).toLocaleString();
+}
+function ageCalc(){
+let d=new Date(document.getElementById('dob').value+'T00:00:00');
+let now=new Date();
+if(!document.getElementById('dob').value || d>now){
+document.getElementById('ageResult').textContent='Enter a valid birth date.';
+return;
+}
+let y=now.getFullYear()-d.getFullYear();
+let m=now.getMonth()-d.getMonth();
+let day=now.getDate()-d.getDate();
+if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+document.getElementById('ageResult').textContent=
+y+' Years, '+m+' Months, '+day+' Days';
+}
+function seoGenerate(){
+let title=document.getElementById('seoTitle').value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let desc=document.getElementById('seoDesc').value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let url=document.getElementById('seoUrl').value;
+let output='<title>'+title+'</title>\n<meta name="description" content="'+desc+'">';
+if(url){output+='\n<link rel="canonical" href="'+url.replace(/"/g,'%22')+'">';}
+document.getElementById('seoOutput').value=output;
+}
+function convertCase(type){
+let t=document.getElementById('caseText').value;
+if(type==='upper')t=t.toUpperCase();
+if(type==='lower')t=t.toLowerCase();
+if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+document.getElementById('caseResult').textContent=t;
+}
+document.getElementById('quality').addEventListener('input',function(){
+document.getElementById('qualityValue').textContent=this.value;
+});
+function compressImage(){
+let file=document.getElementById('imageFile').files[0];
+if(!file){alert('Please select an image');return;}
+if(!file.type.startsWith('image/')){alert('Select a valid image');return;}
+let reader=new FileReader();
+reader.onload=function(e){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+let scale=Math.min(1,2000/Math.max(img.width,img.height));
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+canvas.toBlob(function(blob){
+if(!blob){alert('Compression failed');return;}
+let link=document.getElementById('downloadImage');
+if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);
+let url=URL.createObjectURL(blob);
+link.href=url;
+link.dataset.url=url;
+link.download='compressed-image.jpg';
+link.style.display='inline-block';
+link.textContent='Download Compressed Image';
+document.getElementById('imageResult').textContent=
+'Original: '+(file.size/1024).toFixed(1)+' KB | Compressed: '+(blob.size/1024).toFixed(1)+' KB';
+},'image/jpeg',Number(document.getElementById('quality').value)/100);
+};
+img.onerror=function(){alert('Could not read this image');};
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
