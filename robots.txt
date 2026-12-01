@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jafar-free-tools.pages.dev/sitemap.xml
