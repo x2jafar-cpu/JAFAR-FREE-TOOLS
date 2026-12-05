@@ -26,13 +26,13 @@
     <priority>0.5</priority>
   </url>
   <url>
+<loc>https://jafar-free-tools.pages.dev/tip-calculator.html</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url> 
+  <url>
     <loc>https://jafar-free-tools.pages.dev/disclaimer.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-<loc>https://jafar-free-tools.pages.dev/tip-calculator.html</loc>
-<changefreq>monthly</changefreq>
-<priority>0.7</priority>
-</url>
 </urlset>
