@@ -2,39 +2,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLCJFBVBS0"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QLCJFBVBS0');
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-QLCJFBVBS0');
 </script>
 
-<meta name="google-site-verification" content="y0KI3vrpgbYsWsRb1xEDN8gA1l9-oHRBAQtKHGfJeOg" />
+<meta name="google-site-verification" content="y0KI3vrpgbYsWsRb1xEDN8gA1l9-oHRBAQtKHGfJeOg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Jafar Free Tools - Free Online Tools</title>
-<meta name="description" content="Use free online word counter, percentage calculator, age calculator, SEO meta tag generator, text converter and image compressor in English, Hindi and Urdu.">
-<meta name="keywords" content="free online tools, word counter, percentage calculator, age calculator, SEO tools, image compressor, text converter">
+<meta name="description" content="Free online Word Counter, Percentage Calculator, Age Calculator, US Tip Calculator, SEO Meta Tag Generator, Text Case Converter and Image Compressor.">
+<meta name="keywords" content="free online tools, word counter, percentage calculator, age calculator, US tip calculator, SEO tools, image compressor, text converter">
 <meta name="author" content="Jafar Free Tools">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#155eef">
 
-<link rel="canonical" href="https://x2jafar-cpu.github.io/JAFAR-FREE-TOOLS/">
+<link rel="canonical" href="https://jafar-free-tools.pages.dev/">
 
 <meta property="og:title" content="Jafar Free Tools - Free Online Tools">
 <meta property="og:description" content="Free online calculators and useful tools in English, Hindi and Urdu.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://x2jafar-cpu.github.io/JAFAR-FREE-TOOLS/">
+<meta property="og:url" content="https://jafar-free-tools.pages.dev/">
 
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
  "@type":"WebSite",
  "name":"Jafar Free Tools",
- "url":"https://x2jafar-cpu.github.io/JAFAR-FREE-TOOLS/",
+ "url":"https://jafar-free-tools.pages.dev/",
  "description":"Free online calculators and text tools",
  "inLanguage":["en","hi","ur"]
 }
@@ -49,7 +48,6 @@
  --text:#243047;
  --muted:#65738b;
  --border:#e4eaf3;
- --green:#07865b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -135,11 +133,13 @@ input[type=text],input[type=number],input[type=date],input[type=url],textarea{
 }
 textarea{resize:vertical}
 .btn{
+ display:inline-block;
  background:var(--primary);
  color:white;
  border:0;
  font-weight:600;
  margin:5px 3px 5px 0;
+ text-decoration:none;
 }
 .btn:hover{background:#1049bd}
 .btn.secondary{background:#eaf0ff;color:#1552bd}
@@ -170,6 +170,7 @@ footer{
 }
 footer a{color:#c9dcff;margin:0 8px}
 footer p{font-size:13px;color:#d1d9e8}
+.footer-links{line-height:2.2}
 .hidden{display:none!important}
 a{overflow-wrap:anywhere}
 body[dir=rtl]{font-family:Arial,"Noto Naskh Arabic",sans-serif}
@@ -283,10 +284,14 @@ body[dir=rtl] input,body[dir=rtl] textarea{text-align:right}
  <div class="result" id="imageResult" aria-live="polite"></div>
  <a id="downloadImage" class="btn hidden" download="compressed-image.jpg" data-t="download">Download Image</a>
 </section>
-<div class="tool-card">
-  <h3>🇺🇸 US Tip Calculator</h3>
-  <p>Calculate restaurant tips and split bills in USD.</p>
-  <a href="tip-calculator.html">Open Calculator</a>
+
+<section class="card" data-search="us tip calculator restaurant bill tip split gratuity">
+ <div class="tool-icon">🇺🇸</div>
+ <h3>US Tip Calculator</h3>
+ <p>Calculate restaurant tips, total bills and split payments in USD.</p>
+ <a class="btn" href="tip-calculator.html">Open Calculator</a>
+</section>
+
 </div>
 
 <section class="info" id="about">
@@ -307,8 +312,13 @@ body[dir=rtl] input,body[dir=rtl] textarea{text-align:right}
  <strong>Jafar Free Tools</strong>
  <p data-t="footer">Free tools for everyone.</p>
  <p>© <span id="year"></span> Jafar Free Tools</p>
- <a href="#about" data-t="navAbout">About</a>
- <a href="#contact" data-t="navContact">Contact</a>
+ <div class="footer-links">
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
 </footer>
 
 <script>
@@ -358,21 +368,25 @@ words:"الفاظ",characters:"حروف",invalid:"براہ کرم درست اع�
 };
 
 let currentLang="en";
-function tr(key){return translations[currentLang][key]||translations.en[key]||key;}
+function tr(key){
+ return translations[currentLang][key]||translations.en[key]||key;
+}
 
 function setLanguage(lang){
  currentLang=translations[lang]?lang:"en";
  document.documentElement.lang=currentLang;
  document.body.dir=currentLang==="ur"?"rtl":"ltr";
  document.getElementById("language").value=currentLang;
+
  document.querySelectorAll("[data-t]").forEach(el=>{
-  const key=el.dataset.t;
-  el.textContent=tr(key);
+  el.textContent=tr(el.dataset.t);
  });
+
  document.querySelectorAll("[data-ph]").forEach(el=>{
   el.placeholder=tr(el.dataset.ph);
  });
 }
+
 document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
 
 function countWords(){
@@ -386,24 +400,46 @@ function percentage(){
  const p=document.getElementById("percent").value;
  const n=document.getElementById("number").value;
  const out=document.getElementById("percentResult");
+
  if(p===""||n===""||!Number.isFinite(Number(p)*Number(n))){
-  out.textContent=tr("invalid");return;
+  out.textContent=tr("invalid");
+  return;
  }
+
  out.textContent=((Number(p)/100)*Number(n)).toLocaleString(undefined,{maximumFractionDigits:6});
 }
 
 function ageCalc(){
  const value=document.getElementById("dob").value;
  const out=document.getElementById("ageResult");
- if(!value){out.textContent=tr("validDate");return;}
+
+ if(!value){
+  out.textContent=tr("validDate");
+  return;
+ }
+
  const d=new Date(value+"T00:00:00");
  const now=new Date();
- if(Number.isNaN(d.getTime())||d>now){out.textContent=tr("validDate");return;}
+
+ if(Number.isNaN(d.getTime())||d>now){
+  out.textContent=tr("validDate");
+  return;
+ }
+
  let y=now.getFullYear()-d.getFullYear();
  let m=now.getMonth()-d.getMonth();
  let day=now.getDate()-d.getDate();
- if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
- if(m<0){y--;m+=12;}
+
+ if(day<0){
+  m--;
+  day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+ }
+
+ if(m<0){
+  y--;
+  m+=12;
+ }
+
  out.textContent=y+" "+tr("years")+", "+m+" "+tr("months")+", "+day+" "+tr("days");
 }
 
@@ -412,43 +448,69 @@ function seoGenerate(){
  const desc=document.getElementById("seoDescription").value.trim();
  const url=document.getElementById("seoUrl").value.trim();
  const out=document.getElementById("seoOutput");
- if(!title||!desc){out.value=tr("invalid");return;}
+
+ if(!title||!desc){
+  out.value=tr("invalid");
+  return;
+ }
+
  let safeUrl="";
+
  if(url){
   try{
    const parsed=new URL(url);
    if(!["http:","https:"].includes(parsed.protocol))throw new Error();
    safeUrl=parsed.href;
-  }catch(e){out.value=tr("invalid");return;}
+  }catch(e){
+   out.value=tr("invalid");
+   return;
+  }
  }
+
  const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
  let result='<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(desc)+'">';
- if(safeUrl)result+='\n<link rel="canonical" href="'+esc(safeUrl)+'">';
+
+ if(safeUrl){
+  result+='\n<link rel="canonical" href="'+esc(safeUrl)+'">';
+ }
+
  out.value=result;
 }
 
 function convertCase(type){
  let text=document.getElementById("caseText").value;
+
  if(type==="upper")text=text.toUpperCase();
  if(type==="lower")text=text.toLowerCase();
  if(type==="title")text=text.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase());
+
  document.getElementById("caseResult").textContent=text;
 }
 
 async function copyValue(text){
  if(!text)return;
+
  try{
   await navigator.clipboard.writeText(text);
   alert(tr("copied"));
  }catch(e){
   const area=document.createElement("textarea");
-  area.value=text;document.body.appendChild(area);
-  area.select();document.execCommand("copy");area.remove();
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
   alert(tr("copied"));
  }
 }
-function copyText(id){copyValue(document.getElementById(id).value);}
-function copyResult(id){copyValue(document.getElementById(id).textContent);}
+
+function copyText(id){
+ copyValue(document.getElementById(id).value);
+}
+
+function copyResult(id){
+ copyValue(document.getElementById(id).textContent);
+}
 
 document.getElementById("quality").addEventListener("input",e=>{
  document.getElementById("qualityValue").textContent=e.target.value;
@@ -458,52 +520,86 @@ function compressImage(){
  const file=document.getElementById("imageFile").files[0];
  const result=document.getElementById("imageResult");
  const link=document.getElementById("downloadImage");
- if(!file){result.textContent=tr("selectImage");return;}
- if(!file.type.startsWith("image/")){result.textContent=tr("selectImage");return;}
- if(file.size>25*1024*1024){result.textContent="Please choose an image smaller than 25 MB.";return;}
+
+ if(!file){
+  result.textContent=tr("selectImage");
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  result.textContent=tr("selectImage");
+  return;
+ }
+
+ if(file.size>25*1024*1024){
+  result.textContent="Please choose an image smaller than 25 MB.";
+  return;
+ }
+
  const reader=new FileReader();
- reader.onerror=()=>{result.textContent="Could not read image.";};
+
+ reader.onerror=()=>{
+  result.textContent="Could not read image.";
+ };
+
  reader.onload=e=>{
   const img=new Image();
-  img.onerror=()=>{result.textContent="Could not open image.";};
+
+  img.onerror=()=>{
+   result.textContent="Could not open image.";
+  };
+
   img.onload=()=>{
    const canvas=document.createElement("canvas");
    const scale=Math.min(1,2000/Math.max(img.width,img.height));
+
    canvas.width=Math.round(img.width*scale);
    canvas.height=Math.round(img.height*scale);
+
    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+
    canvas.toBlob(blob=>{
-    if(!blob){result.textContent="Compression failed.";return;}
-    if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);
+    if(!blob){
+     result.textContent="Compression failed.";
+     return;
+    }
+
+    if(link.dataset.url){
+     URL.revokeObjectURL(link.dataset.url);
+    }
+
     const url=URL.createObjectURL(blob);
     link.href=url;
     link.dataset.url=url;
     link.classList.remove("hidden");
-    result.textContent=tr("compressed")+": "+(file.size/1024).toFixed(1)+" KB | "+tr("newSize")+": "+(blob.size/1024).toFixed(1)+" KB";
+
+    result.textContent=tr("compressed")+": "+
+    (file.size/1024).toFixed(1)+" KB | "+
+    tr("newSize")+": "+(blob.size/1024).toFixed(1)+" KB";
+
    },"image/jpeg",Number(document.getElementById("quality").value)/100);
   };
+
   img.src=e.target.result;
  };
+
  reader.readAsDataURL(file);
 }
 
 document.getElementById("search").addEventListener("input",function(){
  const q=this.value.toLowerCase().trim();
+
  document.querySelectorAll(".card[data-search]").forEach(card=>{
-  card.classList.toggle("hidden",!card.dataset.search.toLowerCase().includes(q)&&!card.textContent.toLowerCase().includes(q));
+  card.classList.toggle("hidden",
+   !card.dataset.search.toLowerCase().includes(q)&&
+   !card.textContent.toLowerCase().includes(q)
+  );
  });
 });
+
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage("en");
 </script>
 
-<div style="text-align:center; padding:20px; margin-top:30px;">
-  <a href="about.html">About Us</a> |
-  <a href="contact.html">Contact Us</a> |
-  <a href="privacy-policy.html">Privacy Policy</a> |
-  <a href="terms.html">Terms &amp; Conditions</a> |
-  <a href="disclaimer.html">Disclaimer</a>
-</div>
 </body>
-
-
+</html>
